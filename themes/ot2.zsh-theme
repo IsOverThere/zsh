@@ -279,18 +279,27 @@ if true; then
         zhangcl-neon)
             system_icon="🖥️"
             username_color="031" # blue
+            ubuntu="%{$FG[081]%}U%{$FG[045]%}B%{$FG[039]%}U%{$FG[033]%}N%{$FG[027]%}T%{$FG[026]%}U" # sky cyan -> blue
             ;;
         zhangclsrv01)
             system_icon="🗄️"
             username_color="098" # purple
+            ubuntu="%{$FG[207]%}U%{$FG[200]%}B%{$FG[163]%}U%{$FG[126]%}N%{$FG[089]%}T%{$FG[053]%}U" # magenta -> deep purple
             ;;
         zhangclsrv02)
             system_icon="🏭"
             username_color="208" # orange
+            ubuntu="%{$FG[214]%}U%{$FG[208]%}B%{$FG[202]%}U%{$FG[166]%}N%{$FG[130]%}T%{$FG[094]%}U" # orange -> dark brown
+            ;;
+        zhangclsrv03)
+            system_icon="🗄️"
+            username_color="034" # green
+            ubuntu="%{$FG[155]%}U%{$FG[154]%}B%{$FG[076]%}U%{$FG[070]%}N%{$FG[028]%}T%{$FG[022]%}U" # lime -> dark green
             ;;
         *)
             system_icon="🗄️"
             username_color="245" # gray
+            ubuntu="%{$FG[242]%}U%{$FG[241]%}B%{$FG[240]%}U%{$FG[239]%}N%{$FG[238]%}T%{$FG[237]%}U" # gray
             ;;
     esac
     prompt_username="%{$FG[${username_color}]%}%n%f" #blue
@@ -337,7 +346,6 @@ show_ip ()
 }
 
 
-ubuntu="%{$FG[242]%}U%{$FG[241]%}B%{$FG[240]%}U%{$FG[239]%}N%{$FG[238]%}T%{$FG[237]%}U"
 prompts_ok="%{$FG[242]%}>%{$FG[241]%}>%{$FG[239]%}>%{$FG[238]%}>%{$FG[237]%}>%{$FG[236]%}>%f"
 prompts_ko="%{$FG[196]%}>%{$FG[202]%}>%{$FG[208]%}>%{$FG[214]%}>%{$FG[220]%}>%{$FG[226]%}>%f"
 
