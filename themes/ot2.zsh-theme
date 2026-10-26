@@ -27,24 +27,6 @@ setopt prompt_subst
 # Load required modules
 #
 
-# Fastest possible way to check if repo is dirty
-#
-#git_dirty() {
-    ## Check if we're in a git repo
-    #command git rev-parse --is-inside-work-tree &>/dev/null || return
-    ## Check if it's dirty
-    #command git diff --quiet --ignore-submodules HEAD &>/dev/null; [ $? -eq 1 ] && echo "*"
-#}
-
-# Display information about the current repository
-#
-#repo_information() {
-    #echo "%F{blue}${vcs_info_msg_0_%%/.} %F{8}$vcs_info_msg_1_`git_dirty` $vcs_info_msg_2_%f"
-#}
-
-# Displays the exec time of the last command if set threshold was exceeded
-#
-
 cmd_exec_time() {
     local stop=`date +%s`
     local start=${cmd_timestamp:-$stop}
@@ -138,19 +120,6 @@ if true; then
     ZSH_THEME_GIT_PROMPT_PREFIX="( "
     ZSH_THEME_GIT_PROMPT_SUFFIX=")"
     ZSH_THEME_GIT_PROMPT_CLEAN=""
-    # ZSH_THEME_GIT_PROMPT_AHEAD="%{$FG[039]%}🔝%{$reset_color%}"
-    # ZSH_THEME_GIT_PROMPT_BEHIND="%{$FG[165]%}🔙%{$reset_color%}"
-    # ZSH_THEME_GIT_PROMPT_AHEAD="⏫"
-    # ZSH_THEME_GIT_PROMPT_BEHIND="⏬"
-    # ZSH_THEME_GIT_PROMPT_AHEAD="🔺"
-    # ZSH_THEME_GIT_PROMPT_BEHIND="🔻"
-    # ZSH_THEME_GIT_PROMPT_AHEAD="🔼 "
-    # ZSH_THEME_GIT_PROMPT_BEHIND="🔽 "
-    # ZSH_THEME_GIT_PROMPT_STAGED="%{$FG[040]%}🔨%{$reset_color%}"
-    # ZSH_THEME_GIT_PROMPT_UNSTAGED_ONLY="%{$FG[226]%}🍑%{$reset_color%}"
-    # ZSH_THEME_GIT_PROMPT_UNSTAGED="%{$FG[226]%}🔧%{$reset_color%}"
-    # ZSH_THEME_GIT_PROMPT_UNTRACKED="%{$FG[160]%}🛠️ %{$reset_color%}"
-    # ZSH_THEME_GIT_PROMPT_UNMERGED="%{$FG[039]%}⛏️ %{$reset_color%}"
 
     ZSH_THEME_GIT_PROMPT_AHEAD="%{$FG[039]%}📤%{$reset_color%}"
     ZSH_THEME_GIT_PROMPT_BEHIND="%{$FG[165]%}📥%{$reset_color%}"
@@ -264,14 +233,6 @@ bureau_git_prompt () {
 }
 
 
-# Output additional information about paths, repos and exec time
-#
-#precmd() {
-    #vcs_info # Get version control info before we start outputting stuff
-    #print -P "\n$(repo_information) %F{yellow}$(cmd_exec_time)%f"
-#}
-
-
 # if [ "$(echo $SSH_CLIENT | awk '{print $1}')" = "10.11.55.99" ] || [ "${HOST}" = "zhangcl-neon" ]; then
 if true; then
     # system_icon: leading icon; username_color: 256-color code for the user name
@@ -350,27 +311,6 @@ prompts_ok="%{$FG[242]%}>%{$FG[241]%}>%{$FG[239]%}>%{$FG[238]%}>%{$FG[237]%}>%{$
 prompts_ko="%{$FG[196]%}>%{$FG[202]%}>%{$FG[208]%}>%{$FG[214]%}>%{$FG[220]%}>%{$FG[226]%}>%f"
 
 # Define prompts
-#   羽  力 ﲾ    
-#PROMPT=$'%{\e[38;5;172m%} %{\e[38;5;242m%}U%{\e[38;5;241m%}B%{\e[38;5;240m%}U%{\e[38;5;239m%}N%{\e[38;5;238m%}T%{\e[38;5;237m%}U %{\e[38;5;31m%}%n%{\e[0m%}@%M: %{\e[38;5;255m%}%~%{\e[0m%} $(git_prompt_info) [%{\e[38;5;248m%}%w %*%{\e[0m%}] %{\e[38;5;200m%}$(cmd_exec_time)%{\e[0m%}
-#%(?.%{\e[38;5;242m%}>%{\e[38;5;241m%}>%{\e[38;5;239m%}>%{\e[38;5;238m%}>%{\e[38;5;237m%}>%{\e[38;5;236m%}>%{\e[38;5;235m%}>%{\e[0m%}.%{\e[38;5;21m%}>%{\e[38;5;20m%}>%{\e[38;5;19m%}>%{\e[38;5;18m%}>%{\e[38;5;17m%}>%{\e[0m%}'
-#fixed color
-#PROMPT='%{$FG[202]%}$(cmd_print_host) %{$FG[242]%}U%{$FG[241]%}B%{$FG[240]%}U%{$FG[239]%}N%{$FG[238]%}T%{$FG[237]%}U %{$FG[031]%}%n%f@%M: %{$FG[255]%}%~%f $(git_prompt_info) [%{$FG[248]%}%w %*%f] %{$FG[214]%}   $(cmd_exec_time)%f
-#%(?.%{$FG[242]%}>%{$FG[241]%}>%{$FG[239]%}>%{$FG[238]%}>%{$FG[237]%}>%{$FG[236]%}>%{$FG[235]%}>%f.%{$FG[196]%}>%{$FG[202]%}>%{$FG[208]%}>%{$FG[214]%}>%{$FG[220]%}>%{$FG[226]%}>%f'
-#for all color schemes
-#PROMPT='%{$FG[${username_color}]%}$(cmd_print_host) %{$FG[242]%}U%{$FG[241]%}B%{$FG[240]%}U%{$FG[239]%}N%{$FG[238]%}T%{$FG[237]%}U %{$FG[031]%}%n%f@%M: %B%~%b $(bureau_git_prompt) [%{$FG[248]%}%w %*%f] %{$FG[214]%}   $(cmd_exec_time)%f
-#%(?.%{$FG[242]%}>%{$FG[241]%}>%{$FG[239]%}>%{$FG[238]%}>%{$FG[237]%}>%{$FG[236]%}>%f.%{$FG[196]%}>%{$FG[202]%}>%{$FG[208]%}>%{$FG[214]%}>%{$FG[220]%}>%{$FG[226]%}>%f)'
-#PROMPT='%{$FG[${username_color}]%}$(cmd_print_host) %{$FG[242]%}U%{$FG[241]%}B%{$FG[240]%}U%{$FG[239]%}N%{$FG[238]%}T%{$FG[237]%}U %{$FG[${username_color}]%}%n%f@%M$(show_ip): %B%~%b $(bureau_git_prompt) [${icon_date}%{$FG[248]%}%w %*%f]%(?.. %{$FG[196]%}${icon_prompts_ko}%f)%{$FG[214]%}$(cmd_exec_time)%f
-#%(?.${prompts_ok}.${prompts_ko})'
-#PROMPT='%{$FG[202]%}$(cmd_print_host) %{$FG[242]%}U%{$FG[241]%}B%{$FG[240]%}U%{$FG[239]%}N%{$FG[238]%}T%{$FG[237]%}U %{$FG[031]%}%n%f@%M: %{$FG[255]%}%~%f $(git_prompt_info) [%{$FG[248]%}%w %*%f] %{$FG[214]%}   $(cmd_exec_time)%f
-#%(?.%{$FG[242]%}>%{$FG[241]%}>%{$FG[239]%}>%{$FG[238]%}>%{$FG[237]%}>%{$FG[236]%}>%{$FG[235]%}>%f.%{$FG[196]%}>%{$FG[197]%}>%{$FG[198]%}>%{$FG[199]%}>%{$FG[200]%}>%{$FG[201]%}>%f'
-#PROMPT='%{$FG[202]%}$(cmd_print_host) %{$FG[242]%}U%{$FG[241]%}B%{$FG[240]%}U%{$FG[239]%}N%{$FG[238]%}T%{$FG[237]%}U %{$FG[031]%}%n%f@%M: %{$FG[255]%}%~%f $(git_prompt_info) [%{$FG[248]%}%w %*%f] %{$FG[214]%}   $(cmd_exec_time)%f
-#%(?.%{$FG[242]%}>%{$FG[241]%}>%{$FG[239]%}>%{$FG[238]%}>%{$FG[237]%}>%{$FG[236]%}>%{$FG[235]%}>%f.%{$FG[196]%}%{$FG[197]%}%{$FG[198]%}%{$FG[199]%}%{$FG[200]%}%{$FG[201]%}%f'
-#PROMPT='%{$FG[202]%} %{$FG[242]%}U%{$FG[241]%}B%{$FG[240]%}U%{$FG[239]%}N%{$FG[238]%}T%{$FG[237]%}U %{$FG[031]%}%n%f@%M: %{$FG[255]%}%~%f $(git_prompt_info) [%{$FG[248]%}%w %*%f] %{$FG[214]%}   $(cmd_exec_time)%f
-#%(?.%{$FG[242]%}>%{$FG[241]%}>%{$FG[239]%}>%{$FG[238]%}>%{$FG[237]%}>%{$FG[236]%}>%{$FG[235]%}>%f.%{$FG[196]%}>%{$FG[197]%}>%{$FG[198]%}>%{$FG[199]%}>%{$FG[200]%}>%{$FG[201]%}>%f'
-#PROMPT="%(?.%F{magenta}.%F{red})❯%f " # Display a red prompt char on failure
-#RPROMPT="%F{8}${SSH_TTY:+%n@%m}%f"    # Display username if connected via SSH
-#
-# now
 PROMPT='${system_icon} '                           # system icon
 PROMPT+='${ubuntu} '                               # ubuntu icon
 PROMPT+='${prompt_username}'                       # username
