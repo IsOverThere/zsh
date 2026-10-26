@@ -263,6 +263,7 @@ if true; then
             ubuntu="%{$FG[242]%}U%{$FG[241]%}B%{$FG[240]%}U%{$FG[239]%}N%{$FG[238]%}T%{$FG[237]%}U" # gray
             ;;
     esac
+    username_color="245" # gray
     prompt_username="%{$FG[${username_color}]%}%n%f" #blue
 else
     username_color="031"
