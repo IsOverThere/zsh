@@ -58,7 +58,7 @@ precmd() {
     terminal_title_status
 }
 
-# Set the title to <emoji><project>, only under /data/Projects or ${HOME}/Projects
+# Set the title to <emoji><project>, only under /data/Projects, ${HOME}/Projects, /data/github or ${HOME}/github
 # (project is the directory right after it). $1: start -> ⏳, done_ok -> ✅, done_nok -> ❌, else no emoji
 #
 terminal_title_print() {
@@ -66,6 +66,8 @@ terminal_title_print() {
     case ${PWD} in
         /data/Projects/*) root=/data/Projects ;;
         "${HOME}"/Projects/*) root=${HOME}/Projects ;;
+        /data/github/*) root=/data/github ;;
+        "${HOME}"/github/*) root=${HOME}/github ;;
         *) return ;;
     esac
     case $1 in
