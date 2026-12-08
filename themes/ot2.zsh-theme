@@ -239,7 +239,7 @@ bureau_git_prompt () {
 if true; then
     # system_icon: leading icon; username_color: 256-color code for the user name
     case "${HOST}" in
-        zhangcl-neon)
+        zhangclsrv00)
             system_icon="🖥️"
             username_color="031" # blue
             ubuntu="%{$FG[081]%}U%{$FG[045]%}B%{$FG[039]%}U%{$FG[033]%}N%{$FG[027]%}T%{$FG[026]%}U" # sky cyan -> blue
