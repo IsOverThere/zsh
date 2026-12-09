@@ -249,13 +249,13 @@ if true; then
     linux_prefix="🐧"
     case "${HOST}" in
         zhangclsrv00)
-            system_icon="🖥️"
+            system_icon="🗄️"
             tab_icon="0️⃣"
             username_color="031" # blue
             ubuntu="%{$FG[081]%}U%{$FG[045]%}B%{$FG[039]%}U%{$FG[033]%}N%{$FG[027]%}T%{$FG[026]%}U" # sky cyan -> blue
             ;;
         zhangclsrv01)
-            system_icon="🗄️"
+            system_icon="🖥️"
             tab_icon="1️⃣"
             username_color="098" # purple
             ubuntu="%{$FG[207]%}U%{$FG[200]%}B%{$FG[163]%}U%{$FG[126]%}N%{$FG[089]%}T%{$FG[053]%}U" # magenta -> deep purple
