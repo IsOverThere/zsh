@@ -58,32 +58,37 @@ precmd() {
     terminal_title_status
 }
 
-# Set the title to "<tab_icon> <emoji><name>", so the tab shows which Linux it is.
+# Set the title to "<linux_prefix><tab_icon> <name>", so the tab shows which Linux it is.
+# While a running status is shown, the prefix and icon are replaced: "<running_status><name>".
 # Under /data/Projects, ${HOME}/Projects, /data/github or ${HOME}/github, name is the
 # project (the directory right after it), otherwise it is the computer name.
-# $1: start -> ⏳, done_ok -> ✅, done_nok -> ❌, else no emoji
+# $1: start -> ⏳, done_ok -> ✅, done_nok -> ❌, else no running status
 #
 terminal_title_print() {
-    local root emoji project
+    local project_root running_status project
     case ${PWD} in
-        /data/Projects/*) root=/data/Projects ;;
-        "${HOME}"/Projects/*) root=${HOME}/Projects ;;
-        /data/github/*) root=/data/github ;;
-        "${HOME}"/github/*) root=${HOME}/github ;;
+        /data/Projects/*) project_root=/data/Projects ;;
+        "${HOME}"/Projects/*) project_root=${HOME}/Projects ;;
+        /data/github/*) project_root=/data/github ;;
+        "${HOME}"/github/*) project_root=${HOME}/github ;;
         *) ;;
     esac
     case $1 in
-        start)    emoji=⏳ ;;
-        done_ok)  emoji=✅ ;;
-        done_nok) emoji=❌ ;;
-        *)        emoji= ;;
+        start)    running_status=⏳ ;;
+        done_ok)  running_status=✅ ;;
+        done_nok) running_status=❌ ;;
+        *)        running_status= ;;
     esac
-    if [ -n "${root}" ]; then
-        project=${${PWD#${root}/}%%/*}
+    if [ -n "${project_root}" ]; then
+        project=${${PWD#${project_root}/}%%/*}
     else
         project=${HOST}
     fi
-    print -n -- "\e]2;${linux_prefix}${tab_icon} ${emoji}${project}\a"
+    if [ -n "${running_status}" ]; then
+        print -n -- "\e]2;${running_status}${project} ${tab_icon}\a"
+    else
+        print -n -- "\e]2;${linux_prefix}${tab_icon} ${project}\a"
+    fi
 }
 
 # Called from both hooks, set ZSH_THEME_AUTO_TITLE=no to disable
