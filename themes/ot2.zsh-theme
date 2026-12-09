@@ -83,7 +83,7 @@ terminal_title_print() {
     else
         project=${HOST}
     fi
-    print -n -- "\e]2;${tab_icon} ${emoji}${project}\a"
+    print -n -- "\e]2;${linux_prefix}${tab_icon} ${emoji}${project}\a"
 }
 
 # Called from both hooks, set ZSH_THEME_AUTO_TITLE=no to disable
@@ -245,34 +245,36 @@ bureau_git_prompt () {
 # if [ "$(echo $SSH_CLIENT | awk '{print $1}')" = "10.11.55.99" ] || [ "${HOST}" = "zhangcl-neon" ]; then
 if true; then
     # system_icon: leading icon; tab_icon: tab title icon; username_color: 256-color code for the user name
+    # linux_prefix: put in front of tab_icon, set it to empty to remove
+    linux_prefix="🐧"
     case "${HOST}" in
         zhangclsrv00)
             system_icon="🖥️"
-            tab_icon="󰎡"
+            tab_icon="0️⃣"
             username_color="031" # blue
             ubuntu="%{$FG[081]%}U%{$FG[045]%}B%{$FG[039]%}U%{$FG[033]%}N%{$FG[027]%}T%{$FG[026]%}U" # sky cyan -> blue
             ;;
         zhangclsrv01)
             system_icon="🗄️"
-            tab_icon="󰎤"
+            tab_icon="1️⃣"
             username_color="098" # purple
             ubuntu="%{$FG[207]%}U%{$FG[200]%}B%{$FG[163]%}U%{$FG[126]%}N%{$FG[089]%}T%{$FG[053]%}U" # magenta -> deep purple
             ;;
         zhangclsrv02)
             system_icon="🏭"
-            tab_icon="󰎧"
+            tab_icon="2️⃣"
             username_color="208" # orange
             ubuntu="%{$FG[214]%}U%{$FG[208]%}B%{$FG[202]%}U%{$FG[166]%}N%{$FG[130]%}T%{$FG[094]%}U" # orange -> dark brown
             ;;
         zhangclsrv03)
             system_icon="🗄️"
-            tab_icon="󰎪"
+            tab_icon="3️⃣"
             username_color="034" # green
             ubuntu="%{$FG[155]%}U%{$FG[154]%}B%{$FG[076]%}U%{$FG[070]%}N%{$FG[028]%}T%{$FG[022]%}U" # lime -> dark green
             ;;
         *)
             system_icon="🗄️"
-            tab_icon="󰞋"
+            tab_icon="❓"
             username_color="245" # gray
             ubuntu="%{$FG[242]%}U%{$FG[241]%}B%{$FG[240]%}U%{$FG[239]%}N%{$FG[238]%}T%{$FG[237]%}U" # gray
             ;;
